@@ -222,9 +222,9 @@
     .hero{height:auto;min-height:0;max-height:none;aspect-ratio:4/3}
     .hero>img{object-position:center 58%}
 
-    /* WOD: thin single-line yellow bar, full width, no empty cell */
+    /* WOD: full-width image, then thin single-line yellow bar below */
     .wod{display:block;min-height:0}
-    .wod .l{display:none}
+    .wod .l{display:block;width:100%;aspect-ratio:16/9}
     .wod .r{display:block;width:100%;min-height:0;padding:14px 16px}
     .wod .r .bg{display:none}
     .wod .r .inner{display:flex;align-items:center;justify-content:center;gap:10px}
@@ -316,6 +316,11 @@
 <!-- HERO (banner, clean like Standout: image only) -->
 <section class="hero">
   <img src="src/assets/images/group-photo.webp" alt="The Cave Roma">
+</section>
+
+<!-- DARK STRIP -->
+<section class="strip">
+  <img src="src/assets/images/box-empty-wide.webp" alt="">
 </section>
 
 <!-- WOD -->
