@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Cave Roma | CrossFit & HYROX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Barlow+Condensed:wght@600;700;800;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --black:#0c0c0b; --near:#070706; --panel:#121211;
+    --yellow:#f4c400; --yellow2:#ffd21a; --white:#fff; --off:#ECE9E1;
+    --grey:#9a9a92; --line:rgba(255,255,255,.09);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:'Inter',sans-serif;background:var(--near);color:var(--off);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  img{display:block;width:100%;height:100%;object-fit:cover}
+  a{text-decoration:none;color:inherit}
+  .display{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+  .osw{font-family:'Oswald',sans-serif;text-transform:uppercase}
+
+  /* TOPBAR */
+  header.top{position:fixed;inset:0 0 auto 0;z-index:200;display:flex;align-items:center;justify-content:space-between;
+    padding:12px 26px;background:rgba(7,7,6,.6);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);transition:.3s}
+  header.top.solid{background:rgba(7,7,6,.96)}
+  .burger{display:flex;flex-direction:column;gap:5px;background:none;border:0;cursor:pointer;padding:4px}
+  .burger span{width:25px;height:2px;background:#fff;display:block}
+  .logo{display:flex;flex-direction:column;align-items:center;line-height:.8;position:absolute;left:50%;transform:translateX(-50%)}
+  .logo .a{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:25px;letter-spacing:.05em;color:#fff}
+  .logo .a b{color:var(--yellow)}
+  .logo .b{font-family:'Oswald',sans-serif;font-weight:400;font-size:8.5px;letter-spacing:.34em;color:var(--grey);margin-top:3px}
+  .abbo{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;font-size:12.5px;letter-spacing:.08em;
+    background:var(--yellow);color:#111;padding:10px 20px;border-radius:2px;transition:.2s}
+  .abbo:hover{background:#fff}
+
+  /* HERO (banner, Standout-style: image only, no text) */
+  .hero{position:relative;width:100%;height:62vh;min-height:420px;max-height:680px;overflow:hidden;background:#070706}
+  .hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 62%;filter:brightness(.94) contrast(1.02)}
+  .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,6,.18),transparent 30%,transparent 82%,rgba(7,7,6,.3))}
+  .btn{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;letter-spacing:.07em;font-size:13.5px;
+    padding:15px 30px;border-radius:2px;transition:.2s;display:inline-block;border:2px solid transparent;cursor:pointer}
+  .btn-y{background:var(--yellow);color:#111}
+  .btn-y:hover{background:#fff}
+  .btn-o{border-color:rgba(255,255,255,.45);color:#fff}
+  .btn-o:hover{border-color:var(--yellow);color:var(--yellow)}
+
+  /* DARK STRIP */
+  .strip{height:120px;overflow:hidden;position:relative}
+  .strip img{filter:brightness(.5) grayscale(.2)}
+  .strip::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,6,.6),transparent 40%,transparent 60%,rgba(7,7,6,.6))}
+
+  /* WOD BAND */
+  .wod{display:grid;grid-template-columns:1fr 1fr;min-height:360px}
+  .wod .l{overflow:hidden}
+  .wod .l img{filter:brightness(.72) grayscale(.15)}
+  .wod .r{position:relative;background:var(--yellow);display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .wod .r .bg{position:absolute;inset:0;opacity:.08;mix-blend-mode:multiply}
+  .wod .r .bg img{filter:contrast(1.1) grayscale(1)}
+  .wod .r .inner{position:relative;z-index:3;text-align:center;color:#0c0c0b}
+  .wod .r .inner .t{font-family:'Oswald',sans-serif;font-weight:600;letter-spacing:.24em;font-size:14px;opacity:.85}
+  .wod .r .inner .m{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:clamp(44px,6vw,80px);line-height:.88;margin-top:6px;text-transform:uppercase}
+  .wod .r .inner .m .m-date{display:none}
+
+  /* FEATURE BAND */
+  .feat{background:var(--yellow);padding:60px 0}
+  .feat .grid{max-width:1280px;margin:0 auto;padding:0 30px;display:grid;grid-template-columns:repeat(4,1fr);gap:36px 28px}
+  .fi{display:flex;gap:15px;align-items:flex-start}
+  .fic{flex:none;width:60px;height:60px;border-radius:50%;background:#0c0c0b;color:var(--yellow);display:flex;align-items:center;justify-content:center}
+  .fic svg{width:26px;height:26px;stroke:var(--yellow);fill:none;stroke-width:2}
+  .ft{color:#15130a;font-weight:600;font-size:14px;line-height:1.34;padding-top:5px}
+  .ft b{font-weight:700}
+
+  /* MOSAIC */
+  .mosaic{display:grid;grid-template-columns:repeat(6,1fr);grid-auto-rows:228px}
+  .mosaic .c{overflow:hidden;position:relative}
+  .mosaic .c img{filter:brightness(.82) grayscale(.12);transition:.55s}
+  .mosaic .c:hover img{filter:brightness(1) grayscale(0);transform:scale(1.05)}
+  .mosaic .panel{grid-column:span 2;grid-row:span 1;background:var(--near);border:1px solid var(--line);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:26px 22px}
+  .panel .pl{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:30px;color:#fff;letter-spacing:.04em;line-height:.82}
+  .panel .pl b{color:var(--yellow)}
+  .panel .ps{font-family:'Oswald',sans-serif;font-size:8.5px;letter-spacing:.3em;color:var(--grey);margin:5px 0 16px}
+  .panel ul{list-style:none;font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:12.5px;letter-spacing:.04em;color:#d8d5cc;line-height:2.05}
+  .panel ul li:first-child{color:var(--yellow);font-weight:600}
+  .panel .pb{margin-top:16px;background:var(--yellow);color:#111;font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;font-size:11.5px;letter-spacing:.08em;padding:10px 18px;border-radius:2px}
+
+  /* ABOUT SPLIT (Standout-style: photo bg + dark overlay + text, not a flat color panel) */
+  .about{display:grid;grid-template-columns:1fr 1fr}
+  .about .lf{position:relative;overflow:hidden;min-height:440px;padding:68px 54px;display:flex;flex-direction:column;justify-content:center}
+  .about .lf img{position:absolute;inset:0;z-index:0;filter:brightness(.4) grayscale(.25)}
+  .about .lf::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(125deg,rgba(7,7,6,.95) 0%,rgba(7,7,6,.72) 50%,rgba(7,7,6,.42) 100%)}
+  .about .lf .cnt{position:relative;z-index:2}
+  .about .lf h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;color:#fff;font-size:clamp(40px,5vw,62px);line-height:.9;margin-bottom:20px}
+  .about .lf h2 b{color:var(--yellow)}
+  .about .lf p{color:#d8d5cc;font-size:14.5px;line-height:1.6;margin-bottom:13px;max-width:560px;font-weight:500}
+  .about .lf .ab{margin-top:14px;align-self:flex-start;background:var(--yellow);color:#0c0c0b;font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;font-size:12.5px;letter-spacing:.08em;padding:14px 26px;border-radius:2px}
+  .about .rt{overflow:hidden;min-height:440px;position:relative}
+  .about .rt img{filter:brightness(.78) grayscale(.1)}
+
+  /* PROGRAMS */
+  .programs{padding:82px 0;background:var(--near)}
+  .sh{text-align:center;margin-bottom:46px}
+  .sh .e{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.3em;font-size:11.5px;color:var(--yellow)}
+  .sh h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;font-size:clamp(40px,6vw,70px);color:#fff;line-height:.88;margin-top:8px}
+  .plist{max-width:980px;margin:0 auto;padding:0 24px}
+  .pr{display:grid;grid-template-columns:78px 1fr;gap:24px;padding:28px 14px;border-top:1px solid var(--line);transition:.25s}
+  .pr:last-child{border-bottom:1px solid var(--line)}
+  .pr:hover{background:#0f0f0e;padding-left:26px}
+  .pr .n{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:46px;color:var(--yellow);line-height:1}
+  .pr .pn{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;font-size:23px;color:#fff}
+  .pr .pq{color:var(--yellow);font-style:italic;font-size:13.5px;margin:5px 0 9px}
+  .pr .pd{color:var(--grey);font-size:14px;line-height:1.55;max-width:760px}
+
+  /* SCHEDULE */
+  .sched{padding:0 0 82px;background:var(--near)}
+  .sg{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;max-width:1080px;margin:0 auto;padding:0 24px}
+  .sc{background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--yellow);padding:24px 22px}
+  .sc h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;color:var(--yellow);font-size:19px}
+  .sc .d{font-family:'Oswald',sans-serif;font-size:10.5px;letter-spacing:.16em;color:var(--grey);text-transform:uppercase;margin:3px 0 14px}
+  .sc ul{list-style:none}
+  .sc li{padding:7px 0;border-bottom:1px solid var(--line);font-size:14px;color:#e6e3da;font-family:'Oswald',sans-serif;font-weight:300}
+  .sc li:last-child{border-bottom:0}
+
+  /* PROMO */
+  .promo{position:relative;padding:74px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);overflow:hidden}
+  .promo>img{position:absolute;inset:0;filter:brightness(.2) grayscale(.4);z-index:0}
+  .promo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(7,7,6,.94),rgba(7,7,6,.78));z-index:1}
+  .promo .wrap{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:1.1fr .9fr;gap:46px;align-items:center}
+  .promo .e{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.28em;font-size:11.5px;color:var(--grey)}
+  .promo h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;color:#fff;font-size:clamp(34px,4.4vw,54px);line-height:.92;margin:8px 0 15px}
+  .promo h2 b{color:var(--yellow)}
+  .promo p{color:#c6c3ba;font-size:14.5px;line-height:1.6;margin-bottom:16px;max-width:560px}
+  .promo .badge{display:inline-block;background:var(--yellow);color:#111;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:32px;padding:5px 18px;border-radius:2px}
+  .promo .corps{font-size:13px;color:#d8d5cc;line-height:1.6;margin-top:16px}
+  .promo .note{font-size:11.5px;color:#74746c;margin-top:12px}
+  .vals{display:grid;gap:14px}
+  .v{background:rgba(18,18,17,.8);border:1px solid var(--line);border-left:3px solid var(--yellow);padding:17px 19px;border-radius:2px}
+  .v .vt{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;color:var(--yellow);font-size:14.5px;letter-spacing:.05em}
+  .v .vd{color:var(--grey);font-size:13px;margin-top:4px;line-height:1.45}
+
+  /* TESTIMONIALS */
+  .testi{background:var(--yellow);padding:70px 0;overflow:hidden}
+  .testi h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;text-align:center;color:#0c0c0b;font-size:clamp(36px,5vw,58px);margin-bottom:6px}
+  .testi .s{text-align:center;color:#1d1802;font-size:14px;max-width:640px;margin:0 auto 38px;font-weight:500;padding:0 20px}
+  .tw{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+  .tt{display:flex;gap:18px;width:max-content;animation:scr 64s linear infinite}
+  .tt:hover{animation-play-state:paused}
+  @keyframes scr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .tc{flex:none;width:330px;background:var(--near);border-top:3px solid #0c0c0b;border-radius:3px;padding:22px 20px;display:flex;flex-direction:column}
+  .tc .st{color:var(--yellow);font-size:13px;letter-spacing:2px;margin-bottom:9px}
+  .tc .tx{color:#e6e3da;font-size:13.5px;line-height:1.5;flex:1}
+  .tc .wh{display:flex;align-items:center;gap:10px;margin-top:15px}
+  .tc .av{width:36px;height:36px;border-radius:50%;background:var(--yellow);color:#111;display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:17px}
+  .tc .nm{font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:12.5px;color:#fff;font-weight:500}
+  .tc .vf{font-size:9.5px;letter-spacing:.14em;color:var(--grey);text-transform:uppercase}
+
+  /* FINAL CTA */
+  .final{position:relative;padding:92px 24px;text-align:center;overflow:hidden}
+  .final>img{position:absolute;inset:0;filter:brightness(.28) grayscale(.3);z-index:0}
+  .final::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,7,6,.85),rgba(7,7,6,.95));z-index:1}
+  .final .in{position:relative;z-index:3}
+  .final .e{font-family:'Oswald',sans-serif;text-transform:uppercase;letter-spacing:.28em;font-size:11.5px;color:var(--yellow)}
+  .final h2{font-family:'Barlow Condensed',sans-serif;font-weight:900;text-transform:uppercase;color:#fff;font-size:clamp(46px,8vw,110px);line-height:.84;margin:10px 0 16px}
+  .final h2 b{color:var(--yellow)}
+  .final p{color:#c6c3ba;max-width:580px;margin:0 auto 26px;font-size:14.5px;line-height:1.55}
+  .final .ph{margin-top:20px;font-family:'Barlow Condensed',sans-serif;font-weight:800;color:#fff;font-size:28px}
+  .final .ph b{color:var(--yellow)}
+
+  /* LOCATIONS */
+  .locs{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line)}
+  .loc{position:relative;min-height:280px;overflow:hidden;display:flex;align-items:flex-end}
+  .loc img{position:absolute;inset:0;filter:brightness(.42) grayscale(.2);z-index:0}
+  .loc::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent,rgba(7,7,6,.92));z-index:1}
+  .loc .lc{position:relative;z-index:2;padding:34px 32px}
+  .loc .lt{font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.16em;color:var(--yellow);text-transform:uppercase}
+  .loc .ln{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:34px;color:#fff;text-transform:uppercase;line-height:1;margin:4px 0}
+  .loc .la{color:#c6c3ba;font-size:13.5px}
+  .loc .ll{margin-top:8px;display:inline-block;font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:11.5px;letter-spacing:.08em;color:var(--yellow)}
+
+  /* FOOTER */
+  footer{background:var(--near);border-top:1px solid var(--line);padding:56px 24px 34px;text-align:center}
+  .fl{font-family:'Barlow Condensed',sans-serif;font-weight:900;font-size:34px;color:#fff;letter-spacing:.04em;line-height:.82}
+  .fl b{color:var(--yellow)}
+  .fl .fs{font-family:'Oswald',sans-serif;font-size:9.5px;letter-spacing:.3em;color:var(--grey);margin-top:6px;text-transform:uppercase}
+  .fn{max-width:520px;margin:32px auto 0;padding-top:28px;border-top:1px solid var(--line)}
+  .fn h3{font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;color:#fff;font-size:17px;letter-spacing:.05em}
+  .fn p{color:var(--grey);font-size:13px;margin:8px 0 15px}
+  .ff{display:flex;gap:8px;justify-content:center;flex-wrap:wrap}
+  .ff input{background:#141413;border:1px solid var(--line);color:#fff;padding:13px 15px;border-radius:2px;min-width:220px;font-family:inherit}
+  .ff button{background:var(--yellow);color:#111;border:0;font-family:'Oswald',sans-serif;text-transform:uppercase;font-weight:600;font-size:12.5px;letter-spacing:.08em;padding:13px 26px;border-radius:2px;cursor:pointer}
+  .fnav{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;margin:32px 0 24px;font-family:'Oswald',sans-serif;text-transform:uppercase;font-size:11.5px;letter-spacing:.1em;color:var(--grey)}
+  .fnav a:hover{color:var(--yellow)}
+  .fi2{color:#74746c;font-size:12px;line-height:1.7;border-top:1px solid var(--line);padding-top:22px}
+  .fi2 a{color:var(--yellow)}
+  .fb{display:flex;gap:16px;justify-content:center;margin-top:16px;font-family:'Oswald',sans-serif;font-size:9.5px;letter-spacing:.14em;color:#74746c;text-transform:uppercase;flex-wrap:wrap}
+
+  @media(max-width:1024px){
+    .feat .grid{grid-template-columns:repeat(2,1fr)}
+    .mosaic{grid-template-columns:repeat(3,1fr)}
+    .mosaic .panel{grid-column:span 3}
+    .about{grid-template-columns:1fr}
+    .promo .wrap{grid-template-columns:1fr}
+    .locs{grid-template-columns:1fr}
+  }
+
+  /* ============================================================
+     MOBILE — faithful rebuild of the Standout mobile layout
+     ============================================================ */
+  @media(max-width:760px){
+    /* header: logo centered, small */
+    header.top{padding:11px 18px;background:rgba(7,7,6,.96)}
+    .logo{position:static;transform:none}
+    .logo .a{font-size:21px}
+    .logo .b{font-size:7.5px;letter-spacing:.28em}
+    .abbo{display:none}
+    .burger{padding:2px}
+    .burger span{width:22px}
+
+    /* HERO: short wide banner like the reference (not tall), cropped on people */
+    .hero{height:auto;min-height:0;max-height:none;aspect-ratio:4/3}
+    .hero>img{object-position:center 58%}
+
+    /* WOD: thin single-line yellow bar, full width, no empty cell */
+    .wod{display:block;min-height:0}
+    .wod .l{display:none}
+    .wod .r{display:block;width:100%;min-height:0;padding:14px 16px}
+    .wod .r .bg{display:none}
+    .wod .r .inner{display:flex;align-items:center;justify-content:center;gap:10px}
+    .wod .r .inner .t{font-size:13px;letter-spacing:.18em;font-weight:700}
+    .wod .r .inner .m{font-size:16px;line-height:1;margin-top:0;text-transform:none}
+    .wod .r .inner .m .m-full{display:none}
+    .wod .r .inner .m .m-date{display:inline}
+
+    /* FEATURE GRIDS: 2 columns x 4 rows, tighter */
+    .feat{padding:30px 0}
+    .feat .grid{grid-template-columns:1fr 1fr;gap:24px 14px;padding:0 18px}
+    .fi{flex-direction:column;align-items:center;text-align:center;gap:10px}
+    .fic{width:54px;height:54px}
+    .fic svg{width:24px;height:24px}
+    .ft{font-size:12px;line-height:1.3;padding-top:0;text-align:center}
+
+    /* FULL-WIDTH PHOTO SEQUENCE + centered logo panel (mosaic -> stacked) */
+    .mosaic{grid-template-columns:1fr;grid-auto-rows:auto}
+    .mosaic .c{aspect-ratio:16/9}
+    .mosaic .panel{grid-column:span 1;padding:34px 22px}
+    .panel .pl{font-size:30px}
+    .panel ul{font-size:13px;line-height:2.1}
+
+    /* ABOUT split -> stacked, text first then photo */
+    .about{display:block}
+    .about .lf{padding:38px 22px;min-height:380px}
+    .about .lf h2{font-size:40px}
+    .about .rt{min-height:0;aspect-ratio:16/10}
+
+    /* PROGRAMS */
+    .programs{padding:46px 0}
+    .sh h2{font-size:42px}
+    .pr{grid-template-columns:50px 1fr;gap:14px;padding:22px 6px}
+    .pr .n{font-size:38px}
+    .pr .pn{font-size:20px}
+    .plist{padding:0 18px}
+
+    /* SCHEDULE -> single column */
+    .sched{padding:0 0 46px}
+    .sg{grid-template-columns:1fr;padding:0 18px}
+
+    /* PROMO -> stacked */
+    .promo{padding:44px 0}
+    .promo .wrap{grid-template-columns:1fr;gap:26px;padding:0 18px}
+    .promo h2{font-size:34px}
+
+    /* TESTIMONIALS: reference shows a vertical column with round avatar at right.
+       Convert the auto-scroll marquee into a stacked column on mobile. */
+    .testi{padding:42px 0}
+    .testi h2{font-size:38px}
+    .tw{-webkit-mask-image:none;mask-image:none;padding:0 18px}
+    .tt{display:flex;flex-direction:column;width:100%;gap:14px;animation:none}
+    .tc{width:100%;flex-direction:row-reverse;align-items:center;gap:14px;border-top:0;border-left:3px solid #0c0c0b}
+    .tc .av{width:54px;height:54px;font-size:24px;flex:none}
+    .tc .wh{margin-top:0;flex-direction:column;align-items:flex-end;gap:2px}
+    .tc .tx{font-size:13px}
+    .tc .st{margin-bottom:6px}
+
+    /* FINAL CTA */
+    .final{padding:56px 20px}
+    .final h2{font-size:52px}
+
+    /* LOCATIONS -> stacked */
+    .locs{grid-template-columns:1fr}
+    .loc{min-height:220px}
+
+    /* FOOTER */
+    footer{padding:40px 18px 28px}
+    .fnav{gap:16px 18px}
+  }
+
+  /* very small phones */
+  @media(max-width:380px){
+    .feat .grid{gap:20px 10px}
+    .fic{width:48px;height:48px}
+    .ft{font-size:11px}
+    .sh h2{font-size:36px}
+  }
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <button class="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  <a href="#" class="logo"><span class="a">THE <b>CAVE</b></span><span class="b">CrossFit & Hyrox</span></a>
+  <a href="tel:+393396438066" class="abbo">Abbonati</a>
+</header>
+
+<!-- HERO (banner, clean like Standout: image only) -->
+<section class="hero">
+  <img src="src/assets/images/group-photo.webp" alt="The Cave Roma">
+</section>
+
+<!-- WOD -->
+<section class="wod">
+  <div class="l"><img src="src/assets/images/coaching-session.webp" alt="Allenamento"></div>
+  <div class="r">
+    <div class="bg"><img src="src/assets/images/backlift-oval-logo.webp" alt=""></div>
+    <div class="inner"><div class="t">WOD ::</div><div class="m"><span class="m-full">Workout<br>Of The Day</span><span class="m-date">21.06.2026</span></div></div>
+  </div>
+</section>
+
+<!-- FEATURE 1 -->
+<section class="feat">
+  <div class="grid">
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="ft">Acquista e rinnova i tuoi <b>abbonamenti</b> comodamente online</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="16" y1="2" x2="16" y2="6"/></svg></div><div class="ft">Dilaziona i pagamenti in più rate e consulta le <b>scadenze</b></div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div><div class="ft">Prenota la tua presenza alle classi. Se sono piene, entra in <b>lista d'attesa</b></div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="11" y1="18" x2="13" y2="18"/></svg></div><div class="ft">Accedi in palestra utilizzando il tuo <b>smartphone</b></div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><path d="M6 6h12M6 18h12M9 6v12M15 6v12"/><rect x="3" y="9" width="3" height="6"/><rect x="18" y="9" width="3" height="6"/></svg></div><div class="ft">Inserisci i risultati dei tuoi <b>WOD</b></div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><path d="M8 21h8M12 17v4M6 4h12v5a6 6 0 0 1-12 0z"/><path d="M6 5H3v2a3 3 0 0 0 3 3M18 5h3v2a3 3 0 0 1-3 3"/></svg></div><div class="ft">Visualizza la <b>leaderboard</b> giornaliera</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M9 21l3-3 3 3"/></svg></div><div class="ft">Inserisci i tuoi <b>Personal Records</b> e i risultati dei Benchmark</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><line x1="4" y1="20" x2="20" y2="20"/><rect x="6" y="12" width="3" height="8"/><rect x="11" y="8" width="3" height="12"/><rect x="16" y="4" width="3" height="16"/></svg></div><div class="ft">Monitora i PR e consulta i <b>grafici</b> dei tuoi miglioramenti</div></div>
+  </div>
+</section>
+
+<!-- MOSAIC -->
+<section class="mosaic">
+  <div class="c"><img src="src/assets/images/backlift-oval-logo.webp" alt="Box"></div>
+  <div class="c"><img src="src/assets/images/rowers-yellow-wall.webp" alt="Box"></div>
+  <div class="panel">
+    <div class="pl">THE <b>CAVE</b></div>
+    <div class="ps">CrossFit & Hyrox</div>
+    <ul>
+      <li>900 m² Totale Spazio</li>
+      <li>Area Open Gym</li>
+      <li>Area Weightlifting</li>
+      <li>Area HYROX</li>
+      <li>Attrezzatura Rogue®</li>
+      <li>Attrezzatura BLOR®</li>
+      <li>2 Sedi a Roma</li>
+    </ul>
+    <a href="#programmi" class="pb">Scopri di più</a>
+  </div>
+  <div class="c"><img src="src/assets/images/box-empty-wide.webp" alt="Box"></div>
+  <div class="c"><img src="src/assets/images/hall-industrial.webp" alt="Box"></div>
+</section>
+
+<!-- FEATURE 2 -->
+<section class="feat">
+  <div class="grid">
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.5"/><path d="M3 20a6 6 0 0 1 12 0M15 20a5 5 0 0 1 6-2"/></svg></div><div class="ft">Condividi i risultati con i compagni del box e guarda i loro <b>PR</b></div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><line x1="8" y1="8" x2="16" y2="8"/><line x1="8" y1="12" x2="16" y2="12"/><line x1="8" y1="16" x2="13" y2="16"/></svg></div><div class="ft">Allenati seguendo le nostre <b>programmazioni</b>, con carichi sui tuoi massimali</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></div><div class="ft">Richiedi un allenamento <b>personalizzato</b> disegnato su di te</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><circle cx="12" cy="7" r="3.5"/><path d="M5 21a7 7 0 0 1 14 0"/></svg></div><div class="ft">Prenota lezioni <b>One to One</b> con un coach dedicato a te</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9.5-9A5 5 0 0 1 12 6a5 5 0 0 1 9.5 6c-2.5 4.5-9.5 9-9.5 9z"/></svg></div><div class="ft">Prenota check con <b>nutrizionisti</b> e sedute di fisioterapia</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="10" r="3"/><line x1="9" y1="17" x2="15" y2="17"/></svg></div><div class="ft">Traccia i <b>cambiamenti</b> del tuo peso nel tempo</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><path d="M6 7v10M18 7v10M3 9v6M21 9v6M6 12h12"/></svg></div><div class="ft">Usufruisci dell'area <b>Open Gym</b> con attrezzatura riservata e coach dedicati</div></div>
+    <div class="fi"><div class="fic"><svg viewBox="0 0 24 24"><path d="M4 3v7a3 3 0 0 0 3 3v8M7 3v7M10 3v7M17 3c-1.5 0-2 3-2 6h2v12"/></svg></div><div class="ft">Acquista e prenota i tuoi <b>pasti</b> se ti alleni in pausa pranzo</div></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about">
+  <div class="lf">
+    <img src="src/assets/images/coach-deadlift.webp" alt="">
+    <div class="cnt">
+      <h2>Non è una<br><b>palestra.</b></h2>
+      <p>Il box The Cave elimina l'effimero e accoglie la pura prestazione. Niente specchi decorativi, niente macchinari commerciali. Solo bilancieri olimpionici Rogue®, bumper pesanti, pedane in gomma e la migliore attrezzatura BLOR® sul mercato.</p>
+      <p>La nostra missione è costruire un fisico resiliente ed efficiente, preparando la mente alla fatica, alla disciplina e al superamento di ogni ostacolo. Che tu scelga il rig di CrossFit® o la pista aerobica di HYROX, ti aspetta una community unita e priva di fronzoli.</p>
+      <a href="#programmi" class="ab">Scopri di più</a>
+    </div>
+  </div>
+  <div class="rt"><img src="src/assets/images/entrance-blor-fisheye.webp" alt="Ingresso The Cave"></div>
+</section>
+
+<!-- PROGRAMS -->
+<section class="programs" id="programmi">
+  <div class="sh"><div class="e">I nostri corsi / attività</div><h2>Programmi di Forza</h2></div>
+  <div class="plist">
+    <div class="pr"><div class="n">01</div><div><div class="pn">CrossFit®</div><div class="pq">"La forgia del carattere attraverso l'alta intensità."</div><div class="pd">Movimenti funzionali variati ad alta intensità: sollevamento pesi, ginnastica e condizionamento metabolico per cementare costanza, forza fisica e resilienza mentale. Classi guidate da coach certificati, programmazione scalabile per ogni livello.</div></div></div>
+    <div class="pr"><div class="n">02</div><div><div class="pn">HYROX</div><div class="pq">"Il connubio letale tra corsa e forza funzionale."</div><div class="pd">La gara di fitness che mette alla prova resistenza e stabilità globale. Un mix strategico di corsa e stazioni di forza (sled push, rowers, wall balls) per un fisico inarrestabile. Ideale per atleti da endurance e forza.</div></div></div>
+    <div class="pr"><div class="n">03</div><div><div class="pn">Open Gym</div><div class="pq">"Spazio libero, nessun compromesso, solo i tuoi limiti."</div><div class="pd">Accesso completo ai box al di fuori delle classi strutturate. Segui la tua scheda usando rig, pedane olimpiche e pesi liberi. Accesso flessibile Lun-Sab, con supervisione e sicurezza in sala.</div></div></div>
+    <div class="pr"><div class="n">04</div><div><div class="pn">Personal Training</div><div class="pq">"Accuratezza tecnica e programmazione maniacale."</div><div class="pd">Percorso personalizzato con coach dedicato: check posturale e biomeccanico iniziale, ottimizzazione dei gesti tecnici, nutrizione e programmazione mirate. Lezioni su prenotazione oraria preferenziale.</div></div></div>
+  </div>
+</section>
+
+<!-- SCHEDULE -->
+<section class="sched">
+  <div class="sh"><div class="e">I nostri turni giornalieri</div><h2>Orari Rush Hour</h2></div>
+  <div class="sg">
+    <div class="sc"><h3>CrossFit®</h3><div class="d">Lunedì – Venerdì</div><ul><li>7:00 · 8:00 · 10:00 · 13:00</li><li>17:00 · 18:00 · 19:00 · 20:00</li><li>Sabato 10:30 · 15:30</li></ul></div>
+    <div class="sc"><h3>Open Gym</h3><div class="d">Lunedì – Venerdì</div><ul><li>9:00 – 11:00</li><li>11:30 – 13:00</li><li>14:00 – 15:30</li><li>16:00 – 18:00</li><li>18:00 – 21:00</li><li>Sabato 12:30 – 15:30</li></ul></div>
+    <div class="sc"><h3>HYROX</h3><div class="d">Settimana</div><ul><li>Lun 8:00 · 18:00</li><li>Mer 7:00 · 17:00</li><li>Ven 9:00</li><li>Sab 11:30</li></ul></div>
+  </div>
+</section>
+
+<!-- PROMO -->
+<section class="promo">
+  <img src="src/assets/images/hall-industrial.webp" alt="">
+  <div class="wrap">
+    <div>
+      <div class="e">Convenzione speciale</div>
+      <h2>Servi lo Stato?<br><b>Ricevi il 10%</b> di sconto</h2>
+      <p>Siamo orgogliosi di supportare le nostre Forze di Sicurezza. Se sei un membro delle Forze Armate o delle Forze dell'Ordine, The Cave ti riserva uno sconto esclusivo del 10% su tutti i piani d'abbonamento mensili e trimestrali.</p>
+      <span class="badge">-10%</span>
+      <p class="corps">Riservato a Esercito, Carabinieri, Polizia di Stato, Guardia di Finanza, Vigili del Fuoco e Polizia Penitenziaria.</p>
+      <p class="note">*Richiesta documentazione o tesserino in segreteria</p>
+    </div>
+    <div class="vals">
+      <div class="v"><div class="vt">Disciplina</div><div class="vd">La base di ogni sforzo fisico e mentale rigoroso.</div></div>
+      <div class="v"><div class="vt">Forza Mentale</div><div class="vd">Superare il dolore e la stanchezza quando il corpo dice basta.</div></div>
+      <div class="v"><div class="vt">Preparazione</div><div class="vd">Pronti a rispondere in qualsiasi situazione reale d'emergenza.</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testi">
+  <h2>Dicono di Noi</h2>
+  <p class="s">Le recensioni certificate dei nostri iscritti che hanno forgiato mente e corpo a The Cave.</p>
+  <div class="tw"><div class="tt" id="tt"></div></div>
+</section>
+
+<!-- FINAL -->
+<section class="final">
+  <img src="src/assets/images/group-photo.webp" alt="">
+  <div class="in">
+    <div class="e">Ti piace spingere pesante?</div>
+    <h2>Entra nella<br><b>The Cave</b></h2>
+    <p>Prenota subito la tua lezione di prova gratuita. Scopri di persona perché non siamo la solita palestra, ma una vera tana di agonismo, disciplina e rispetto sportivo.</p>
+    <a href="tel:+393396438066" class="btn btn-y">Prenota Ora Gratis</a>
+    <div class="ph">Chiamaci al <b>339 643 8066</b></div>
+  </div>
+</section>
+
+<!-- LOCATIONS -->
+<section class="locs">
+  <div class="loc"><img src="src/assets/images/backlift-oval-logo.webp" alt="Mandrione"><div class="lc"><div class="lt">300 m² · CrossFit® + HYROX</div><div class="ln">Mandrione</div><div class="la">Via del Mandrione 105, 00181 Roma</div><a class="ll" href="https://maps.google.com/?q=Via+del+Mandrione+105+Roma" target="_blank">Apri in Google Maps →</a></div></div>
+  <div class="loc"><img src="src/assets/images/group-photo.webp" alt="Cinecittà"><div class="lc"><div class="lt">600 m² · HYROX + CrossFit®</div><div class="ln">Cinecittà</div><div class="la">Via Silicella 103, 00169 Roma</div><a class="ll" href="https://maps.google.com/?q=Via+Silicella+103+Roma" target="_blank">Apri in Google Maps →</a></div></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="fl">THE <b>CAVE</b><div class="fs">CrossFit & Hyrox Rome</div></div>
+  <div class="fn">
+    <h3>Iscriviti alla Newsletter</h3>
+    <p>Lascia la tua email per rimanere aggiornato su novità, eventi e promozioni a te riservate.</p>
+    <div class="ff"><input type="email" placeholder="La tua email *"><button type="button">Iscriviti</button></div>
+  </div>
+  <div class="fnav"><a href="#">Il Box</a><a href="#programmi">Programmi</a><a href="#">Abbonamenti</a><a href="#">Contatti</a><a href="#">Lavora con noi</a></div>
+  <div class="fi2">
+    The Cave — CrossFit® & HYROX Roma<br>
+    Mandrione: Via del Mandrione 105, 00181 Roma · Cinecittà: Via Silicella 103, 00169 Roma<br>
+    Tel <a href="tel:+393396438066">339 643 8066</a> · <a href="mailto:thecavecfmandrione@gmail.com">thecavecfmandrione@gmail.com</a><br>
+    P.IVA [da inserire]
+    <div class="fb"><span>Affiliato Ufficiale CrossFit®</span><span>HYROX Partner Box</span><span>© 2026 The Cave</span></div>
+  </div>
+</footer>
+
+<script>
+  window.addEventListener('scroll',()=>{document.getElementById('top').classList.toggle('solid',scrollY>40)});
+  const reviews=[
+    ["Rita R.","Il mio posto del cuore. Partire da zero a The Cave Mandrione non è un problema: sarai seguito da ottimi professionisti e i risultati non tarderanno ad arrivare."],
+    ["Andrea A.","Ottimo team, da un anno mi alleno con loro e ho già ottenuto i risultati che volevo. Grazie a tutti!"],
+    ["Riccardo V.","Ottima palestra dedicata al CrossFit. Istruttori competenti, simpatici e preparati."],
+    ["Erion B.","Box super attrezzato per il CrossFit e coach perfetti!"],
+    ["Matteo D.P.","Un posto dove ci si allena come una volta. Da provare per capire come ci si allena. Grandi."],
+    ["Giulio C.","Mi trovo abbastanza bene, tutto come in famiglia."],
+    ["Aldo C.","Veramente un bell'impianto per attrezzature e spazio."],
+    ["Roberto M.","Box di CrossFit completo di tutto, dove c'è spazio per tutti! Ambiente sereno, coach professionali e preparati."],
+    ["Salvo","Coach e proprietari simpatici. Ottimo ambiente. Ho provato altri box, ma solo loro mi hanno convinto!"],
+    ["Mathias","Istruttori bravi e qualificati. Ti seguono e spiegano bene ogni movimento del CrossFit."],
+    ["Eleonora S.","Il The Cave è una garanzia!"],
+    ["Simon H.","Went to this box while staying in Rome. Really friendly, the box offers everything a normal WOD asks for. Great experience!"]
+  ];
+  const tt=document.getElementById('tt');
+  const card=(n,t)=>`<div class="tc"><div class="st">★★★★★</div><div class="tx">${t}</div><div class="wh"><div class="av">${n.trim()[0]}</div><div><div class="nm">${n}</div><div class="vf">Verificato · Google</div></div></div></div>`;
+  const h=reviews.map(r=>card(r[0],r[1])).join('');
+  tt.innerHTML=h+h;
+</script>
+</body>
+</html>
